@@ -1,0 +1,18 @@
+{% extends "common/base.html" %}
+
+{% block title %}Server Error - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section" style="min-height: 60vh; display: flex; align-items: center;">
+    <div class="container text-center">
+        <h1 style="font-size: 5rem; color: #e74c3c; margin-bottom: 20px;">500</h1>
+        <h2 style="color: #004E89; margin-bottom: 20px;">Server Error</h2>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px;">
+            Oops! Something went wrong on our end. Please try again later.
+        </p>
+        <a href="/" class="btn-primary-hero">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+</section>
+{% endblock %}

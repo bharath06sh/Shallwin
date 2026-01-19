@@ -1,0 +1,41 @@
+{% extends "common/base.html" %}
+
+{% block title %}Admin Login - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<section style="min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, #004E89, #FF6B35);">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mx-auto">
+                <div class="card" style="border: none; box-shadow: 0 10px 40px rgba(0,0,0,0.2);">
+                    <div class="card-body p-5">
+                        <h3 class="card-title text-center mb-4" style="color: #004E89;">
+                            <i class="fas fa-lock"></i> Admin Login
+                        </h3>
+                        <form method="POST">
+                            <div class="form-group mb-3">
+                                <label for="email">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="password">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </form>
+                        <p class="text-center mt-3" style="color: #666;">
+                            <small>Admin access only. Contact your administrator for credentials.</small>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

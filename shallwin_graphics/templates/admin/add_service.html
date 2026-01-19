@@ -1,0 +1,59 @@
+{% extends "admin/dashboard.html" %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="admin-brand">
+            <i class="fas fa-lock"></i> Admin Panel
+        </div>
+        <ul class="admin-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/admin/orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li><a href="/admin/services" class="active"><i class="fas fa-cogs"></i> Services</a></li>
+            <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="/admin/ratings"><i class="fas fa-star"></i> Ratings</a></li>
+            <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div>
+        <!-- Header -->
+        <div class="admin-header">
+            <h4 class="admin-title">Add New Service</h4>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <div class="form-section">
+                <h2>Create Service</h2>
+                <form method="POST">
+                    <div class="form-group">
+                        <label for="name">Service Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="4"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="base_price">Base Price (₹) *</label>
+                        <input type="number" class="form-control" id="base_price" name="base_price" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="turnaround_days">Turnaround Days *</label>
+                        <input type="number" class="form-control" id="turnaround_days" name="turnaround_days" value="3" required>
+                    </div>
+                    <div class="form-buttons">
+                        <button type="submit" class="btn-submit">
+                            <i class="fas fa-plus"></i> Add Service
+                        </button>
+                        <a href="/admin/services" class="btn-cancel">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

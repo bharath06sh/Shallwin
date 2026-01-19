@@ -1,0 +1,109 @@
+{% extends "common/base.html" %}
+
+{% block title %}Dashboard - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section">
+    <div class="container">
+        <h1 class="section-title">Welcome, {{ session.user_name }}!</h1>
+        
+        <div class="row mt-4">
+            <!-- User Info Card -->
+            <div class="col-md-4 mb-4">
+                <div class="card" style="border-left: 5px solid #FF6B35;">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-user"></i> Profile Information
+                        </h5>
+                        <p><strong>Name:</strong> {{ user.name }}</p>
+                        <p><strong>Email:</strong> {{ user.email }}</p>
+                        <p><strong>Phone:</strong> {{ user.phone }}</p>
+                        <a href="#edit-profile" class="btn-primary-hero" style="display: inline-block; padding: 8px 15px; font-size: 0.9rem;">
+                            Edit Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Summary -->
+            <div class="col-md-4 mb-4">
+                <div class="card" style="border-left: 5px solid #1abc9c;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">
+                            <i class="fas fa-shopping-bag"></i> Total Orders
+                        </h5>
+                        <h2 style="color: #1abc9c; font-size: 2.5rem;">{{ orders|length }}</h2>
+                        <a href="/my-orders" class="btn-primary-hero" style="display: inline-block; padding: 8px 15px; font-size: 0.9rem;">
+                            View Orders
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="col-md-4 mb-4">
+                <div class="card" style="border-left: 5px solid #FF6B35;">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">
+                            <i class="fas fa-plus-circle"></i> New Order
+                        </h5>
+                        <p style="margin: 20px 0;">Start a new printing project</p>
+                        <a href="/services" class="btn-primary-hero" style="display: inline-block; padding: 10px 20px;">
+                            Browse Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders -->
+        <div class="mt-5">
+            <h2 style="color: #004E89; margin-bottom: 20px;">Recent Orders</h2>
+            {% if orders %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead style="background: #f8f9fa;">
+                            <tr>
+                                <th>Order #</th>
+                                <th>Service</th>
+                                <th>Quantity</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders|slice(0, 5) %}
+                            <tr>
+                                <td><strong>{{ order.order_number }}</strong></td>
+                                <td>{{ order.service_name }}</td>
+                                <td>{{ order.quantity }}</td>
+                                <td>{{ Helper.format_price(order.total_price) }}</td>
+                                <td>
+                                    <span class="badge badge-{{ order.status }}">
+                                        {{ Helper.get_status_text(order.status) }}
+                                    </span>
+                                </td>
+                                <td>{{ order.created_at.strftime('%d %b, %Y') }}</td>
+                                <td>
+                                    <a href="/order/{{ order.id }}" class="btn-action btn-view">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 40px; background: #f8f9fa; border-radius: 10px;">
+                    <p style="font-size: 1.1rem; color: #666;">No orders yet. 
+                        <a href="/services" style="color: #FF6B35; text-decoration: none; font-weight: 600;">Start ordering now!</a>
+                    </p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

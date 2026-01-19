@@ -1,0 +1,88 @@
+{% extends "admin/dashboard.html" %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="admin-brand">
+            <i class="fas fa-lock"></i> Admin Panel
+        </div>
+        <ul class="admin-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/admin/orders" class="active"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li><a href="/admin/services"><i class="fas fa-cogs"></i> Services</a></li>
+            <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="/admin/ratings"><i class="fas fa-star"></i> Ratings</a></li>
+            <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div>
+        <!-- Header -->
+        <div class="admin-header">
+            <h4 class="admin-title">Orders Management</h4>
+            <div class="admin-user-menu">
+                <span>Welcome, {{ session.admin_name }}</span>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <div class="table-container">
+                <div class="table-header">
+                    <h5 class="table-title">All Orders</h5>
+                    <div class="table-filters">
+                        <select id="status-filter" onchange="window.location.href='/admin/orders?status=' + this.value">
+                            <option value="all" {% if current_status == 'all' %}selected{% endif %}>All Status</option>
+                            <option value="pending" {% if current_status == 'pending' %}selected{% endif %}>Pending</option>
+                            <option value="confirmed" {% if current_status == 'confirmed' %}selected{% endif %}>Confirmed</option>
+                            <option value="in_progress" {% if current_status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                            <option value="ready" {% if current_status == 'ready' %}selected{% endif %}>Ready</option>
+                            <option value="delivered" {% if current_status == 'delivered' %}selected{% endif %}>Delivered</option>
+                        </select>
+                    </div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Qty</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in orders %}
+                        <tr>
+                            <td><strong>{{ order.order_number }}</strong></td>
+                            <td>{{ order.customer_name }}</td>
+                            <td>{{ order.service_name }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>{{ Helper.format_price(order.total_price) }}</td>
+                            <td><span class="badge badge-{{ order.status }}">{{ Helper.get_status_text(order.status) }}</span></td>
+                            <td>{{ order.created_at.strftime('%d %b, %Y') }}</td>
+                            <td>
+                                <form method="POST" action="/admin/order/{{ order.id }}/update-status" style="display: inline;">
+                                    <select name="status" onchange="this.form.submit()" style="padding: 5px; border-radius: 4px; border: 1px solid #ddd; font-size: 0.85rem;">
+                                        <option value="pending" {% if order.status == 'pending' %}selected{% endif %}>Pending</option>
+                                        <option value="confirmed" {% if order.status == 'confirmed' %}selected{% endif %}>Confirm</option>
+                                        <option value="in_progress" {% if order.status == 'in_progress' %}selected{% endif %}>Progress</option>
+                                        <option value="ready" {% if order.status == 'ready' %}selected{% endif %}>Ready</option>
+                                        <option value="delivered" {% if order.status == 'delivered' %}selected{% endif %}>Deliver</option>
+                                    </select>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

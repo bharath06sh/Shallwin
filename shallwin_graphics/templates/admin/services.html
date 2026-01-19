@@ -1,0 +1,76 @@
+{% extends "admin/dashboard.html" %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="admin-brand">
+            <i class="fas fa-lock"></i> Admin Panel
+        </div>
+        <ul class="admin-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/admin/orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li><a href="/admin/services" class="active"><i class="fas fa-cogs"></i> Services</a></li>
+            <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="/admin/ratings"><i class="fas fa-star"></i> Ratings</a></li>
+            <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div>
+        <!-- Header -->
+        <div class="admin-header">
+            <h4 class="admin-title">Services Management</h4>
+            <div class="admin-user-menu">
+                <a href="/admin/service/add" class="btn-action btn-edit">
+                    <i class="fas fa-plus"></i> Add Service
+                </a>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <div class="table-container">
+                <div class="table-header">
+                    <h5 class="table-title">All Services</h5>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service Name</th>
+                            <th>Description</th>
+                            <th>Price</th>
+                            <th>Turnaround</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for service in services %}
+                        <tr>
+                            <td><strong>{{ service.name }}</strong></td>
+                            <td>{{ Helper.truncate_text(service.description or 'N/A', 50) }}</td>
+                            <td>{{ Helper.format_price(service.base_price) }}</td>
+                            <td>{{ service.turnaround_days }} days</td>
+                            <td>
+                                {% if service.is_active %}
+                                <span class="badge" style="background-color: #d1e7dd; color: #0f5132;">Active</span>
+                                {% else %}
+                                <span class="badge" style="background-color: #f8d7da; color: #721c24;">Inactive</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="#" class="btn-action btn-edit">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

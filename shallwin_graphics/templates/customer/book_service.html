@@ -1,0 +1,84 @@
+{% extends "common/base.html" %}
+
+{% block title %}Book Service - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="services-section">
+    <div class="container">
+        <h1 class="section-title">Book Service</h1>
+        
+        <div class="row mt-5">
+            <div class="col-md-8 mx-auto">
+                <div class="card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.1);">
+                    <div class="card-body p-4">
+                        <h3 style="color: #004E89; margin-bottom: 20px;">{{ service.name }}</h3>
+                        <p class="text-muted">{{ service.description }}</p>
+                        
+                        <form method="POST" id="booking-form" enctype="multipart/form-data">
+                            <input type="hidden" id="service-name" value="{{ service.name }}">
+                            <input type="hidden" id="base-price" value="{{ service.base_price }}">
+                            <input type="hidden" id="turnaround-days" value="{{ service.turnaround_days }}">
+
+                            <div class="form-group mb-3">
+                                <label for="product-size">Product Size *</label>
+                                <input type="text" class="form-control" id="product-size" name="product_size" placeholder="e.g., 2x3 feet" required>
+                                <small class="form-text text-muted">Enter the size of your product</small>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="quantity">Quantity *</label>
+                                <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>Base Price</label>
+                                <p style="font-size: 1.3rem; color: #FF6B35; font-weight: bold;">
+                                    {{ Helper.format_price(service.base_price) }}
+                                </p>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label>Total Price</label>
+                                <p style="font-size: 1.5rem; color: #FF6B35; font-weight: bold;">
+                                    <span id="total-price">{{ Helper.format_price(service.base_price) }}</span>
+                                </p>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="design-file">Upload Design File</label>
+                                <input type="file" class="form-control" id="design-file" name="design_file" accept=".pdf,.png,.jpg,.jpeg,.ai,.psd,.cdr">
+                                <small class="form-text text-muted">Accepted formats: PDF, PNG, JPG, AI, PSD, CDR (Max 50MB)</small>
+                                <div id="file-preview"></div>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label for="notes">Additional Notes</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="4" placeholder="Any special instructions or requirements..."></textarea>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <p style="background: #f8f9fa; padding: 15px; border-radius: 8px; color: #666;">
+                                    <i class="fas fa-info-circle" style="color: #FF6B35;"></i>
+                                    <strong>Estimated Delivery:</strong> <span id="delivery-estimate">{{ Helper.calculate_delivery_date(service.turnaround_days).strftime('%d %b, %Y') }}</span>
+                                </p>
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-check"></i> Confirm Booking
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

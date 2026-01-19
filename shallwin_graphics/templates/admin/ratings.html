@@ -1,0 +1,65 @@
+{% extends "admin/dashboard.html" %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="admin-brand">
+            <i class="fas fa-lock"></i> Admin Panel
+        </div>
+        <ul class="admin-nav">
+            <li><a href="/admin/dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/admin/orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li><a href="/admin/services"><i class="fas fa-cogs"></i> Services</a></li>
+            <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="/admin/ratings" class="active"><i class="fas fa-star"></i> Ratings</a></li>
+            <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div>
+        <!-- Header -->
+        <div class="admin-header">
+            <h4 class="admin-title">Customer Ratings</h4>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <div class="table-container">
+                <div class="table-header">
+                    <h5 class="table-title">All Ratings</h5>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Rating</th>
+                            <th>Review</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for rating in ratings %}
+                        <tr>
+                            <td><strong>{{ rating.order_number }}</strong></td>
+                            <td>{{ rating.customer_name }}</td>
+                            <td>{{ rating.service_name }}</td>
+                            <td>
+                                {% for i in range(rating.rating) %}
+                                <i class="fas fa-star" style="color: #FF6B35;"></i>
+                                {% endfor %}
+                            </td>
+                            <td>{{ Helper.truncate_text(rating.review_text or 'No review', 50) }}</td>
+                            <td>{{ rating.created_at.strftime('%d %b, %Y') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

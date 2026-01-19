@@ -1,0 +1,71 @@
+{% extends "common/base.html" %}
+
+{% block title %}About - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section">
+    <div class="container">
+        <h1 class="section-title">About Shallwin Graphics</h1>
+        
+        <div class="row align-items-center mt-5">
+            <div class="col-md-6">
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #666;">
+                    <strong>Shallwin Graphics</strong> is a leading printing and design company dedicated to delivering high-quality solutions for businesses of all sizes. With years of experience in the industry, we pride ourselves on our commitment to excellence and customer satisfaction.
+                </p>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: #666; margin-top: 20px;">
+                    We specialize in custom printing, graphic design, and advertising solutions tailored to meet your unique business needs. From shop banners to lighting boards, we have the expertise to bring your vision to life.
+                </p>
+            </div>
+            <div class="col-md-6">
+                <div style="background: linear-gradient(135deg, #004E89, #FF6B35); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Story -->
+        <div class="row mt-5">
+            <div class="col-md-6 order-md-2">
+                <div style="background: linear-gradient(135deg, #FF6B35, #ff8c56); height: 300px; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem;">
+                    <i class="fas fa-history"></i>
+                </div>
+            </div>
+            <div class="col-md-6 order-md-1">
+                <h2 style="color: #004E89; margin-bottom: 20px;">Our Story</h2>
+                <p style="font-size: 1rem; line-height: 1.8; color: #666;">
+                    Starting as a small printing workshop, Shallwin Graphics has grown into a trusted partner for thousands of businesses. Our journey is built on a foundation of innovation, quality, and dedication to our customers.
+                </p>
+                <p style="font-size: 1rem; line-height: 1.8; color: #666; margin-top: 15px;">
+                    Today, we continue to evolve, embracing new technologies and techniques to deliver the best printing and design solutions in the market.
+                </p>
+            </div>
+        </div>
+
+        <!-- Our Values -->
+        <div class="row mt-5 mb-5">
+            <h2 class="text-center mb-4" style="color: #004E89;">Our Values</h2>
+            <div class="col-md-4 text-center mb-4">
+                <div style="font-size: 3rem; color: #FF6B35; margin-bottom: 15px;">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h5>Quality</h5>
+                <p>We never compromise on quality. Every project is executed with precision and attention to detail.</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div style="font-size: 3rem; color: #FF6B35; margin-bottom: 15px;">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h5>Integrity</h5>
+                <p>We believe in honest dealings and transparent communication with our clients.</p>
+            </div>
+            <div class="col-md-4 text-center mb-4">
+                <div style="font-size: 3rem; color: #FF6B35; margin-bottom: 15px;">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h5>Innovation</h5>
+                <p>We constantly innovate to provide cutting-edge printing and design solutions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

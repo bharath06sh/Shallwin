@@ -1,0 +1,93 @@
+{% extends "common/base.html" %}
+
+{% block title %}Rate Service - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section">
+    <div class="container">
+        <h1 class="section-title">Rate Your Service</h1>
+        
+        <div class="row mt-5">
+            <div class="col-md-6 mx-auto">
+                <div class="card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.1);">
+                    <div class="card-body p-4">
+                        <p style="font-size: 0.95rem; color: #666; margin-bottom: 20px;">
+                            <strong>Order:</strong> {{ order.order_number }}<br>
+                            <strong>Service:</strong> {{ order.service_name }}
+                        </p>
+
+                        <form method="POST">
+                            <div class="form-group mb-4">
+                                <label for="rating">Rating *</label>
+                                <div style="font-size: 2rem; margin: 20px 0;">
+                                    <input type="hidden" id="rating" name="rating" value="5">
+                                    {% for i in range(1, 6) %}
+                                    <span class="star" data-value="{{ i }}" style="cursor: pointer; color: #ddd; margin-right: 10px;">
+                                        <i class="fas fa-star"></i>
+                                    </span>
+                                    {% endfor %}
+                                </div>
+                                <small class="form-text text-muted">Click on stars to rate (1 = Poor, 5 = Excellent)</small>
+                            </div>
+
+                            <div class="form-group mb-4">
+                                <label for="review_text">Your Review *</label>
+                                <textarea class="form-control" id="review_text" name="review_text" rows="5" placeholder="Tell us about your experience..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-check"></i> Submit Rating
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const stars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById('rating');
+    
+    stars.forEach(star => {
+        star.addEventListener('click', function() {
+            const rating = this.dataset.value;
+            ratingInput.value = rating;
+            
+            stars.forEach(s => {
+                const value = s.dataset.value;
+                if (value <= rating) {
+                    s.style.color = '#FF6B35';
+                } else {
+                    s.style.color = '#ddd';
+                }
+            });
+        });
+        
+        star.addEventListener('mouseover', function() {
+            const rating = this.dataset.value;
+            stars.forEach(s => {
+                if (s.dataset.value <= rating) {
+                    s.style.color = '#FFB84D';
+                } else {
+                    s.style.color = '#ddd';
+                }
+            });
+        });
+    });
+    
+    document.querySelector('.form-group').addEventListener('mouseleave', function() {
+        stars.forEach(s => {
+            const rating = ratingInput.value;
+            if (s.dataset.value <= rating) {
+                s.style.color = '#FF6B35';
+            } else {
+                s.style.color = '#ddd';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

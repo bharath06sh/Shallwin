@@ -1,0 +1,110 @@
+{% extends "common/base.html" %}
+
+{% block title %}Admin Dashboard - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+<style>
+    body { background: #f5f7fa; }
+    .admin-wrapper { display: grid; grid-template-columns: 260px 1fr; }
+    .admin-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-wrapper">
+    <!-- Sidebar -->
+    <div class="admin-sidebar">
+        <div class="admin-brand">
+            <i class="fas fa-lock"></i> Admin Panel
+        </div>
+        <ul class="admin-nav">
+            <li><a href="/admin/dashboard" class="active"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+            <li><a href="/admin/orders"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+            <li><a href="/admin/services"><i class="fas fa-cogs"></i> Services</a></li>
+            <li><a href="/admin/customers"><i class="fas fa-users"></i> Customers</a></li>
+            <li><a href="/admin/ratings"><i class="fas fa-star"></i> Ratings</a></li>
+            <li><a href="/admin/logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div>
+        <!-- Header -->
+        <div class="admin-header">
+            <h4 class="admin-title">Dashboard</h4>
+            <div class="admin-user-menu">
+                <span>Welcome, {{ session.admin_name }}</span>
+                <div class="user-avatar">{{ session.admin_name[0] }}</div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div class="admin-content">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card orders">
+                    <div class="stat-icon"><i class="fas fa-shopping-bag"></i></div>
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-value">{{ stats.total_orders }}</div>
+                </div>
+                <div class="stat-card customers">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div class="stat-label">Total Customers</div>
+                    <div class="stat-value">{{ stats.total_customers }}</div>
+                </div>
+                <div class="stat-card revenue">
+                    <div class="stat-icon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="stat-label">Total Revenue</div>
+                    <div class="stat-value">{{ Helper.format_price(stats.total_revenue) }}</div>
+                </div>
+                <div class="stat-card pending">
+                    <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                    <div class="stat-label">Pending Orders</div>
+                    <div class="stat-value">{{ stats.pending_orders|length }}</div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="table-container">
+                <div class="table-header">
+                    <h5 class="table-title">Recent Orders</h5>
+                    <a href="/admin/orders" style="color: #FF6B35; text-decoration: none; font-weight: 600;">View All</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Service</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for order in stats.pending_orders %}
+                        <tr>
+                            <td><strong>{{ order.order_number }}</strong></td>
+                            <td>{{ order.customer_name or 'N/A' }}</td>
+                            <td>{{ order.service_name or 'N/A' }}</td>
+                            <td>{{ Helper.format_price(order.total_price) }}</td>
+                            <td><span class="badge badge-{{ order.status }}">{{ Helper.get_status_text(order.status) }}</span></td>
+                            <td>{{ order.created_at.strftime('%d %b, %Y') }}</td>
+                            <td><a href="/admin/orders" class="btn-action btn-view"><i class="fas fa-eye"></i> View</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelector('.admin-nav a').classList.add('active');
+</script>
+{% endblock %}

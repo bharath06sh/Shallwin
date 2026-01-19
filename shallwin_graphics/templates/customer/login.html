@@ -1,0 +1,36 @@
+{% extends "common/base.html" %}
+
+{% block title %}Login - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section" style="min-height: 100vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.1); border-top: 5px solid #FF6B35;">
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-center mb-4" style="color: #004E89;">Customer Login</h3>
+                        <form method="POST">
+                            <div class="form-group mb-3">
+                                <label for="email">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="password">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </form>
+                        <p class="text-center mt-3">
+                            Don't have an account? 
+                            <a href="/register" style="color: #FF6B35; text-decoration: none; font-weight: 600;">Register here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

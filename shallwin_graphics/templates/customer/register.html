@@ -1,0 +1,48 @@
+{% extends "common/base.html" %}
+
+{% block title %}Register - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section" style="min-height: 100vh; display: flex; align-items: center;">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="card" style="border: none; box-shadow: 0 5px 25px rgba(0,0,0,0.1); border-top: 5px solid #FF6B35;">
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-center mb-4" style="color: #004E89;">Create Account</h3>
+                        <form method="POST">
+                            <div class="form-group mb-3">
+                                <label for="name">Full Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="email">Email Address</label>
+                                <input type="email" class="form-control" id="email" name="email" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone" name="phone" required>
+                            </div>
+                            <div class="form-group mb-3">
+                                <label for="password">Password</label>
+                                <input type="password" class="form-control" id="password" name="password" required>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="confirm_password">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirm_password" name="confirm_password" required>
+                            </div>
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-user-plus"></i> Create Account
+                            </button>
+                        </form>
+                        <p class="text-center mt-3">
+                            Already have an account? 
+                            <a href="/login" style="color: #FF6B35; text-decoration: none; font-weight: 600;">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

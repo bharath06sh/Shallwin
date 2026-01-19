@@ -1,0 +1,115 @@
+{% extends "common/base.html" %}
+
+{% block title %}Portfolio - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="portfolio-section">
+    <div class="container">
+        <h1 class="section-title">Our Portfolio</h1>
+        <p class="section-subtitle">Showcase of our best printing and design projects</p>
+
+        <!-- Portfolio Gallery -->
+        <div class="portfolio-grid">
+            {% for i in range(12) %}
+            <div class="portfolio-item">
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #004E89, #FF6B35); display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+                    <i class="fas fa-images"></i>
+                </div>
+                <div class="portfolio-overlay">
+                    <div>
+                        <p>Project {{ i+1 }}</p>
+                        <small>Category: Printing</small>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Project Categories -->
+        <div class="row mt-5">
+            <div class="col-md-6 col-lg-4 text-center mb-4">
+                <div class="card h-100" style="border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <h5 style="color: #FF6B35; font-size: 2rem; margin-bottom: 15px;">
+                            <i class="fas fa-flag"></i>
+                        </h5>
+                        <h5 class="card-title">Banners</h5>
+                        <p class="card-text">Custom banners for shops, events, and promotions</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 text-center mb-4">
+                <div class="card h-100" style="border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <h5 style="color: #FF6B35; font-size: 2rem; margin-bottom: 15px;">
+                            <i class="fas fa-lightbulb"></i>
+                        </h5>
+                        <h5 class="card-title">Lighting Boards</h5>
+                        <p class="card-text">Illuminated signage for maximum visibility</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 text-center mb-4">
+                <div class="card h-100" style="border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <h5 style="color: #FF6B35; font-size: 2rem; margin-bottom: 15px;">
+                            <i class="fas fa-sticker-mule"></i>
+                        </h5>
+                        <h5 class="card-title">Stickers</h5>
+                        <p class="card-text">Custom stickers and vinyl decals</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 text-center mb-4">
+                <div class="card h-100" style="border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <h5 style="color: #FF6B35; font-size: 2rem; margin-bottom: 15px;">
+                            <i class="fas fa-barcode"></i>
+                        </h5>
+                        <h5 class="card-title">Barcode Labels</h5>
+                        <p class="card-text">Textile and product barcode labels</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 text-center mb-4">
+                <div class="card h-100" style="border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <h5 style="color: #FF6B35; font-size: 2rem; margin-bottom: 15px;">
+                            <i class="fas fa-image"></i>
+                        </h5>
+                        <h5 class="card-title">Flex Printing</h5>
+                        <p class="card-text">Durable flex boards for outdoor use</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 text-center mb-4">
+                <div class="card h-100" style="border: none; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <div class="card-body">
+                        <h5 style="color: #FF6B35; font-size: 2rem; margin-bottom: 15px;">
+                            <i class="fas fa-print"></i>
+                        </h5>
+                        <h5 class="card-title">Print Design</h5>
+                        <p class="card-text">Professional brochures and printed materials</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section mt-5" style="margin: 0 -20px;">
+            <div class="container">
+                <h2>Impressed by our work?</h2>
+                <p>Let's create something amazing for your business</p>
+                <div class="cta-buttons">
+                    <a href="/services" class="btn-cta btn-cta-primary">
+                        <i class="fas fa-shopping-cart"></i> Start Ordering
+                    </a>
+                    <a href="#" data-whatsapp="I'd like to discuss a custom project" class="btn-cta btn-cta-secondary">
+                        <i class="fab fa-whatsapp"></i> Custom Project
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

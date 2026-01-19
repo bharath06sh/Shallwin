@@ -1,0 +1,428 @@
+// =============== COMPLETE INSTALLATION GUIDE ===============
+
+SHALLWIN GRAPHICS - PRINTING SERVICE WEBSITE
+Complete Project Setup & Documentation
+
+=====================================================
+WHAT'S INCLUDED
+=====================================================
+
+✓ Complete Flask Web Application
+✓ Responsive Website (Mobile-First)
+✓ Customer Portal with Authentication
+✓ Admin Dashboard with Analytics
+✓ Service Booking System
+✓ Order Management & Tracking
+✓ Rating & Review System
+✓ WhatsApp Integration
+✓ MySQL Database with Schema
+✓ Complete CSS Styling
+✓ JavaScript Functionality
+✓ Error Handling & Security
+
+=====================================================
+SYSTEM REQUIREMENTS
+=====================================================
+
+- Python 3.8 or higher
+- MySQL Server 5.7+
+- 100MB disk space
+- Modern web browser
+- Internet connection (for WhatsApp integration)
+
+=====================================================
+QUICK START (5 MINUTES)
+=====================================================
+
+WINDOWS:
+1. Run: setup.bat
+2. Edit .env file
+3. Create MySQL database
+4. Import schema
+5. Run: python app.py
+
+LINUX/MAC:
+1. Run: chmod +x setup.sh
+2. Run: ./setup.sh
+3. Edit .env file
+4. Create MySQL database
+5. Import schema
+6. Run: python3 app.py
+
+=====================================================
+DETAILED INSTALLATION
+=====================================================
+
+STEP 1: Install Python Dependencies
+
+Command:
+pip install -r requirements.txt
+
+Packages installed:
+- Flask 2.3.3 (Web Framework)
+- Flask-MySQL 1.5.2 (Database)
+- Werkzeug 2.3.7 (Security)
+- PyMySQL 1.1.0 (MySQL Driver)
+- python-dotenv 1.0.0 (Environment Variables)
+
+STEP 2: Setup MySQL Database
+
+Command:
+mysql -u root -p
+
+SQL Commands:
+CREATE DATABASE shallwin_graphics;
+USE shallwin_graphics;
+SOURCE database/schema.sql;
+
+STEP 3: Configure Environment
+
+1. Copy .env.example to .env
+2. Update with your values:
+   - MYSQL_USER
+   - MYSQL_PASSWORD
+   - BUSINESS_PHONE
+   - BUSINESS_EMAIL
+   - WHATSAPP_NUMBER
+
+STEP 4: Add Admin User
+
+SQL Command:
+INSERT INTO admin (name, email, password, role) VALUES 
+('Admin', 'admin@shallwin.com', 'your_hashed_password', 'super_admin');
+
+STEP 5: Create Uploads Directory
+
+Windows:
+mkdir static\uploads\designs
+
+Linux/Mac:
+mkdir -p static/uploads/designs
+
+STEP 6: Run Application
+
+Command:
+python app.py
+
+Access:
+http://localhost:5000
+
+=====================================================
+DEFAULT ADMIN LOGIN
+=====================================================
+
+Email: admin@shallwin.com
+Password: [Set during installation]
+
+(Generate password hash with:
+from werkzeug.security import generate_password_hash
+print(generate_password_hash('your_password'))
+)
+
+=====================================================
+FILE UPLOAD LIMITS
+=====================================================
+
+- Maximum file size: 50MB
+- Allowed formats:
+  * PDF
+  * PNG, JPG, JPEG
+  * AI (Adobe Illustrator)
+  * PSD (Photoshop)
+  * CDR (CorelDRAW)
+
+=====================================================
+DATABASE SCHEMA
+=====================================================
+
+TABLES (7):
+1. users - Customer accounts
+2. admin - Admin accounts
+3. services - Service catalog
+4. orders - Customer orders
+5. ratings - Service ratings
+6. payments - Payment records
+7. Relationships with foreign keys
+
+FEATURES:
+✓ Auto timestamps
+✓ Cascading deletes
+✓ Indexes for performance
+✓ Data integrity constraints
+
+=====================================================
+CUSTOMIZATION GUIDE
+=====================================================
+
+1. BUSINESS INFORMATION
+   File: config.py
+   Variables: BUSINESS_NAME, BUSINESS_PHONE, etc.
+
+2. COLORS & BRANDING
+   Files: static/css/style.css, admin.css
+   Variables: --primary-color, --secondary-color
+
+3. SERVICES
+   Admin Panel → Services → Add Service
+   Or directly in admin.services table
+
+4. CONTACT INFORMATION
+   File: config.py
+   Update all BUSINESS_* variables
+
+5. WHATSAPP NUMBER
+   File: config.py
+   Variable: WHATSAPP_NUMBER (with country code)
+
+=====================================================
+FEATURES EXPLAINED
+=====================================================
+
+HOMEPAGE:
+- Hero banner with CTA
+- Service cards preview
+- Portfolio gallery
+- Customer testimonials
+- Why choose us section
+- WhatsApp & Call buttons
+
+SERVICES PAGE:
+- Full service listing
+- Pricing display
+- Service descriptions
+- Quick booking access
+
+PORTFOLIO:
+- Gallery grid layout
+- Hover effects
+- Project categories
+- Image lightbox ready
+
+BOOKING FORM:
+- Service selection
+- Size & quantity input
+- Design file upload
+- Auto price calculation
+- Delivery date display
+
+CUSTOMER DASHBOARD:
+- Order summary
+- Recent orders
+- Quick actions
+- Profile management
+
+ADMIN DASHBOARD:
+- Sales analytics
+- Order statistics
+- Customer count
+- Revenue tracking
+- Quick order management
+
+=====================================================
+SECURITY FEATURES
+=====================================================
+
+✓ Password hashing (Werkzeug)
+✓ Session management
+✓ Login decorators
+✓ File upload validation
+✓ SQL injection prevention
+✓ CSRF protection ready
+✓ Input validation
+✓ Error handling
+
+=====================================================
+API ENDPOINTS
+=====================================================
+
+PUBLIC:
+GET /
+GET /about
+GET /services
+GET /portfolio
+GET /contact
+POST /contact
+POST /api/whatsapp-link
+
+CUSTOMER:
+GET/POST /register
+GET/POST /login
+GET /dashboard
+GET/POST /book-service/<id>
+GET /my-orders
+GET /order/<id>
+GET/POST /rate-service/<id>
+GET /logout
+
+ADMIN:
+GET/POST /admin/login
+GET /admin/dashboard
+GET /admin/orders
+POST /admin/order/<id>/update-status
+GET /admin/services
+GET/POST /admin/service/add
+GET /admin/customers
+GET /admin/ratings
+GET /admin/logout
+
+=====================================================
+TROUBLESHOOTING
+=====================================================
+
+ISSUE: Cannot connect to database
+SOLUTION:
+- Check MySQL is running
+- Verify credentials in .env
+- Check database exists
+- Verify host is 'localhost'
+
+ISSUE: 404 when uploading files
+SOLUTION:
+- Create static/uploads/designs folder
+- Check folder permissions (755)
+- Verify file size < 50MB
+- Check allowed file types
+
+ISSUE: WhatsApp link not opening
+SOLUTION:
+- Check phone number format (+91XXXXXXXXXX)
+- Check internet connection
+- Verify WhatsApp installed
+- Check message text encoding
+
+ISSUE: Admin login fails
+SOLUTION:
+- Check email exists in admin table
+- Verify password hash correct
+- Clear browser cookies
+- Check database connection
+
+ISSUE: Static files (CSS/JS) not loading
+SOLUTION:
+- Hard refresh browser (Ctrl+F5)
+- Check static folder exists
+- Verify paths in templates
+- Check Flask debug mode
+
+=====================================================
+DEPLOYMENT PREPARATION
+=====================================================
+
+BEFORE GOING LIVE:
+
+1. Security:
+   - Change all default passwords
+   - Update SECRET_KEY
+   - Use HTTPS
+   - Enable CSRF protection
+
+2. Performance:
+   - Use production server (Gunicorn)
+   - Enable caching
+   - Optimize images
+   - Minify CSS/JS
+
+3. Database:
+   - Regular backups
+   - Enable backups
+   - Verify data integrity
+   - Set up replication
+
+4. Monitoring:
+   - Setup error logging
+   - Monitor performance
+   - Track traffic
+   - Setup alerts
+
+=====================================================
+USEFUL COMMANDS
+=====================================================
+
+Start Application:
+python app.py
+
+Generate Password Hash:
+python -c "from werkzeug.security import generate_password_hash; print(generate_password_hash('password'))"
+
+Access MySQL:
+mysql -u root -p shallwin_graphics
+
+Export Database:
+mysqldump -u root -p shallwin_graphics > backup.sql
+
+Import Backup:
+mysql -u root -p shallwin_graphics < backup.sql
+
+Run with Gunicorn:
+gunicorn -w 4 -b 0.0.0.0:5000 app:app
+
+=====================================================
+PERFORMANCE TIPS
+=====================================================
+
+1. Use database indexes (already configured)
+2. Cache database queries
+3. Compress images
+4. Minify CSS/JS
+5. Use CDN for static files
+6. Enable gzip compression
+7. Monitor slow queries
+8. Optimize database queries
+
+=====================================================
+NEXT STEPS
+=====================================================
+
+1. ✓ Install all files (DONE)
+2. → Setup MySQL database
+3. → Configure .env file
+4. → Add admin user
+5. → Run application
+6. → Test all features
+7. → Customize for your brand
+8. → Add sample data
+9. → Deploy to server
+10. → Monitor performance
+
+=====================================================
+SUPPORT & HELP
+=====================================================
+
+For questions or issues:
+
+Documentation: README.md
+Database: database/schema.sql
+Code Comments: See all .py files
+Configuration: config.py
+Routes: app.py (lines 40-280)
+
+=====================================================
+VERSION INFORMATION
+=====================================================
+
+Project: Shallwin Graphics
+Version: 1.0.0
+Created: January 2026
+Framework: Flask 2.3.3
+Database: MySQL 5.7+
+Python: 3.8+
+License: Proprietary
+
+=====================================================
+CONGRATULATIONS!
+=====================================================
+
+Your Shallwin Graphics website is ready to launch!
+
+Next Steps:
+1. Customize business information
+2. Add sample services
+3. Upload portfolio images
+4. Test all functionality
+5. Deploy to production
+
+For support: info@shallwingraphics.com
+
+Thank you for using Shallwin Graphics Platform!
+
+=====================================================

@@ -1,0 +1,18 @@
+{% extends "common/base.html" %}
+
+{% block title %}Page Not Found - {{ BUSINESS_NAME }}{% endblock %}
+
+{% block content %}
+<section class="services-section" style="min-height: 60vh; display: flex; align-items: center;">
+    <div class="container text-center">
+        <h1 style="font-size: 5rem; color: #FF6B35; margin-bottom: 20px;">404</h1>
+        <h2 style="color: #004E89; margin-bottom: 20px;">Page Not Found</h2>
+        <p style="font-size: 1.1rem; color: #666; margin-bottom: 30px;">
+            Sorry, the page you're looking for doesn't exist or has been moved.
+        </p>
+        <a href="/" class="btn-primary-hero">
+            <i class="fas fa-home"></i> Back to Home
+        </a>
+    </div>
+</section>
+{% endblock %}
